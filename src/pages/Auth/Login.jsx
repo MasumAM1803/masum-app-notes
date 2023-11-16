@@ -1,6 +1,6 @@
 import React from 'react';
-import LoginInput from '../components/forms/LoginInput';
-import { login } from '../utils/network-data';
+import LoginInput from '../../components/forms/LoginInput';
+import { login } from '../../utils/network-data';
 import { Link } from 'react-router-dom';
 
 function Login() {

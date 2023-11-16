@@ -1,7 +1,8 @@
 import React from 'react';
 import TopNav from './components/navigations/TopNav';
 import Router from './route/Router';
-import Login from './pages/Login';
+import Login from './pages/Auth/Login';
+import Register from './pages/Auth/Register';
 import { Route, Routes } from 'react-router-dom';
 import { getUserLogged } from './utils/network-data';
 
@@ -23,7 +24,7 @@ function App () {
         <main>
           <Routes>
             <Route path="/login" element={<Login />} />
-            {/* <Route path="/register" element={<RegisterPage />} /> */}
+            <Route path="/register" element={<Register />} />
           </Routes>
         </main>
       </div>
