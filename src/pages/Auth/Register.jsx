@@ -1,5 +1,4 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 import { register } from '../../utils/network-data';
 import { useNavigate } from 'react-router-dom';
 
@@ -26,7 +25,9 @@ function Register() {
         event.preventDefault();
      
         register({name, email, password}).then((res) => {
-            navigate('/login')
+            if (!res.error) {
+                navigate('/')
+            }
         })
     }
 

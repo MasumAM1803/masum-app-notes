@@ -1,7 +1,7 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
 import Login from "../pages/Auth/Login";
-// import Home from "../pages/Home";
+import Home from "../pages/Home";
 // import Add from "../pages/Add";
 // import Detail from "../pages/Detail";
 // import ActiveNotes from "../pages/ActiveNotes";
@@ -12,7 +12,7 @@ function Router() {
     return (
         <>
             <Routes>
-              {/* <Route path="/" element={<Home />} /> */}
+              <Route path="/" element={<Home />} />
               {/* <Route path="/add" element={<Add />} />
               <Route path="/note/:id" element={<Detail />} />
               <Route path="/active-notes" element={<ActiveNotes />} />
