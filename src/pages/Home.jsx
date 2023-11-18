@@ -1,11 +1,17 @@
 import React from 'react';
 import List from '../components/List';
+import SearchBar from '../components/SearchBar';
 import { archiveNote, deleteNote, getActiveNotes } from '../utils/network-data';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FiPlusCircle } from 'react-icons/fi';
 
 function Home() {
     const [notes, setNotes] = React.useState([]);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [keyword, setKeyword] = React.useState(() => {
+        return searchParams.get('keyword') || ''
+    });
+
     const navigate = useNavigate();
 
     const onDeleteHandler = (id) => {
@@ -30,6 +36,15 @@ function Home() {
         })
     }
 
+    function onKeywordChangeHandler(keyword) {
+        setKeyword(keyword)
+        setSearchParams({ keyword })
+    }
+
+    const filteredNotes = notes.filter((note) => {
+        return note.title.toLowerCase().includes(keyword.toLowerCase());
+    })
+
     React.useEffect(() => {
         getActiveNotes()
             .then((res) => {
@@ -48,9 +63,9 @@ function Home() {
                     <p className="notes-list__empty-message">Notes Not Found</p>
                 ) : (
                     <>
-                        {/* <SearchBar keyword={this.state.keyword} keywordChange={this.onKeywordChangeHandler} /> */}
+                        <SearchBar keyword={keyword} keywordChange={onKeywordChangeHandler} />
                         <h1>Active Notes</h1>
-                        <List path='home' notes={notes} onDelete={onDeleteHandler} onArchive={onArchiveHandler} />
+                        <List path='home' notes={filteredNotes} onDelete={onDeleteHandler} onArchive={onArchiveHandler} />
                     </>
                 )
             }

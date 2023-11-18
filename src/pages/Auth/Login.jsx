@@ -4,6 +4,8 @@ import { getUserLogged, login, putAccessToken } from '../../utils/network-data';
 import { Link, useNavigate } from 'react-router-dom';
 
 function Login() {
+    // const [email, setEmail] = React.useState('');
+    // const [password, setPassword] = React.useState('');
     const [email, setEmail] = React.useState('masum.notes@gmail.com');
     const [password, setPassword] = React.useState('abC123()');
     const { setAuthedUser } = React.useContext(AuthContext);
