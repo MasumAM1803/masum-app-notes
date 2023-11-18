@@ -1,11 +1,13 @@
 import React from 'react';
 import DetailItem from '../../components/notes/DetailItem';
+import LocaleContext from '../../context/LocaleContext';
 import { archiveNote, deleteNote, getNote, unarchiveNote } from '../../utils/network-data';
 import { useNavigate, useParams } from 'react-router-dom';
 
 function Detail() {
     const navigate = useNavigate();
     const { id } = useParams();
+    const { locale } = React.useContext(LocaleContext);
     const [notes, setNotes] = React.useState({});
     
     const onDeleteHandler = (id) => {
@@ -55,11 +57,9 @@ function Detail() {
         <>
             {
                 notes === null ? (
-                    <p className="notes-list__empty-message">Notes Not Found</p>
+                    <p className="notes-list__empty-message">{locale === 'id' ? 'Catatan Tidak Ditemukan' : 'Notes Not Found'}</p>
                 ) : (
                     <>
-                        {/* <SearchBar keyword={this.state.keyword} keywordChange={this.onKeywordChangeHandler} /> */}
-                        <h1>All Notes</h1>
                         <DetailItem path='detail' {...notes} onDelete={onDeleteHandler} onArchive={onArchiveHandler}/>
                     </>
                 )

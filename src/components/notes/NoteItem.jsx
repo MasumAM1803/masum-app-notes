@@ -1,15 +1,22 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import NoteItemContent from './NoteItemContent';
-import DeleteButton from './buttons/DeleteButton';
-import ArchiveButton from './buttons/ArchiveButton';
+import DeleteButton from '../buttons/DeleteButton';
+import ArchiveButton from '../buttons/ArchiveButton';
+import LocaleContext from '../../context/LocaleContext';
 
-function NoteItem({ id, title, body, archived, createdAt, onDelete, onArchive, path }) {
+function NoteItem({ id, title, body, archived, createdAt, onDelete, onArchive }) {
+  const { locale } = React.useContext(LocaleContext);
+
   return (
     <>
       <div className="note-item">
         {
-          path === 'home' && <p className={archived ? 'note-label archive-note-label' : 'note-label active-note-label'}>{archived ? 'Archive' : 'Active'}</p>
+          <p className={archived ? 'note-label archive-note-label' : 'note-label active-note-label'}>
+            {archived ? 
+             locale === 'id' ? 'Terasip' : 'Archive' 
+             : locale === 'id' ? 'Aktif' : 'Active'}
+          </p>
         }
         
         <NoteItemContent id={id} title={title} createdAt={createdAt} body={body} />
@@ -23,7 +30,6 @@ function NoteItem({ id, title, body, archived, createdAt, onDelete, onArchive, p
 }
 
 NoteItem.propTypes = {
-  path: PropTypes.string,
   id: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
   body: PropTypes.string.isRequired,

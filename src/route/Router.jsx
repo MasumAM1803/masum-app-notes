@@ -13,7 +13,6 @@ function Router() {
               <Route path="/" element={<Home />} />
               <Route path="/add" element={<Add />} />
               <Route path="/notes/:id" element={<Detail />} />
-              {/* <Route path="/active-notes" element={<ActiveNotes />} /> */}
               <Route path="/notes/archived" element={<Archived />} />
               <Route path="/*" element={<NotFoundPage />} />
             </Routes>

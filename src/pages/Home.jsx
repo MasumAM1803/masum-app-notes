@@ -1,5 +1,5 @@
 import React from 'react';
-import List from '../components/List';
+import List from '../components/notes/List';
 import SearchBar from '../components/SearchBar';
 import LocaleContext from '../context/LocaleContext';
 import { archiveNote, deleteNote, getActiveNotes } from '../utils/network-data';
@@ -62,12 +62,12 @@ function Home() {
         <>
             {
                 notes === null ? (
-                    <p className="notes-list__empty-message">Notes Not Found</p>
+                    <p className="notes-list__empty-message">{locale === 'id' ? 'Catatan Tidak Ditemukan' : 'Notes Not Found'}</p>
                 ) : (
                     <>
                         <SearchBar keyword={keyword} keywordChange={onKeywordChangeHandler} />
                         <h1>{locale === 'id' ? 'Catatan Aktif' : 'Active Notes'}</h1>
-                        <List path='home' notes={filteredNotes} onDelete={onDeleteHandler} onArchive={onArchiveHandler} />
+                        <List notes={filteredNotes} onDelete={onDeleteHandler} onArchive={onArchiveHandler} />
                     </>
                 )
             }

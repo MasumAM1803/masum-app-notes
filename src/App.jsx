@@ -8,13 +8,10 @@ import { getUserLogged } from './utils/network-data';
 import AuthContext from './context/AuthContext';
 import ThemeContext from './context/ThemeContext';
 import LocaleContext from './context/LocaleContext';
-// import useThemes from './hooks/useTheme';
 
 function App () {
   const root = document.getElementById('root');
   const [authedUser, setAuthedUser] = React.useState(null);
-  // const [theme, onChangeTheme] = useThemes();
-  // const [locale, toggleLocale] = useLocale();
   const [theme, setTheme] = React.useState('dark');
   const [locale, setLocale] = React.useState('id');
 
@@ -56,6 +53,7 @@ function App () {
   }, [locale]);
   
   React.useEffect(() => {
+    if (localStorage.accessToken) {
       getUserLogged().then((res) => {
         if (!res.error) {
           setAuthedUser(res.data);
@@ -72,6 +70,7 @@ function App () {
         root.setAttribute('data-theme', localStorage.theme);
         setTheme(localStorage.theme)
       }
+    }
   }, [])
 
   return (

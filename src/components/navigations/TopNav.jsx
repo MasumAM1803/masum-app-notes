@@ -4,8 +4,6 @@ import { MdOutlineGTranslate } from "react-icons/md";
 import { FaRegMoon, FaSun } from "react-icons/fa";
 import { FiLogOut } from "react-icons/fi";
 import AuthContext from "../../context/AuthContext";
-// import useTheme from "../../hooks/useTheme";
-// import useLocale from "../../hooks/useLocale";
 import LocaleContext from "../../context/LocaleContext";
 import ThemeContext from "../../context/ThemeContext";
 

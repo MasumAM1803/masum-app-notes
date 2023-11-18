@@ -1,27 +1,16 @@
 import React from 'react';
 import LocaleContext from '../../context/LocaleContext';
+import useInput from '../../hooks/useInput';
 import { register } from '../../utils/network-data';
 import { Link, useNavigate } from 'react-router-dom';
 
 function Register() {
-    const [name, setName] = React.useState('');
-    const [email, setEmail] = React.useState('');
-    const [password, setPassword] = React.useState('');
+    const [name, onNameChangeHandler] = useInput('');
+    const [email, onEmailChangeHandler] = useInput('');
+    const [password, onPasswordChangeHandler] = useInput('');
     const { locale } = React.useContext(LocaleContext);
 
     const navigate = useNavigate();
-
-    function onNameChangeHandler(event) {
-        setName(event.target.value);
-    }
-
-    function onEmailChangeHandler(event) {
-        setEmail(event.target.value);
-    }
-
-    function onPasswordChangeHandler(event) {
-        setPassword(event.target.value);
-    }
 
     function onSubmitHandler(event) {
         event.preventDefault();
