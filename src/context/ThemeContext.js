@@ -1,5 +1,5 @@
-import React from "react";
+import React from 'react';
 
-const ThemeContect = React.createContext()
+const ThemeContect = React.createContext();
 
 export default ThemeContect;
