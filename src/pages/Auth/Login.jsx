@@ -7,8 +7,8 @@ import { Link, useNavigate } from 'react-router-dom';
 
 
 function Login() {
-    const [email, onEmailChangeHandler] = useInput('masum.notes@gmail.com');
-    const [password, onPasswordChangeHandler] = useInput('abC123()');
+    const [email, onEmailChangeHandler] = useInput('');
+    const [password, onPasswordChangeHandler] = useInput('');
     const { locale } = React.useContext(LocaleContext)
     const { setAuthedUser } = React.useContext(AuthContext);
 
