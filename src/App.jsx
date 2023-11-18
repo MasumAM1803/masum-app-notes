@@ -46,6 +46,7 @@ function App () {
         authedUser ? (
           <div className='app-container'>
             <header>
+              <h1><Link to="/">Notes App</Link></h1>
               <TopNav />
             </header>
             <main>

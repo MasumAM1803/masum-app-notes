@@ -11,7 +11,7 @@ function NoteItemContent({ id, title, createdAt, body }) {
     };
     return (
         <div className="note-item__content">
-            <Link to={`/note/${id}`}>
+            <Link to={`/notes/${id}`}>
                 <h3 className="note-item__title">{title}</h3>
             </Link>
             <p className="note-item__date">{new Date(createdAt).toLocaleDateString("id-ID", options)}</p>
