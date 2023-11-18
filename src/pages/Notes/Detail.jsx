@@ -14,7 +14,7 @@ function Detail() {
         deleteNote(id)
             .then((res) => {
                 if (!res.error) {
-                    navigate('/');
+                    navigate(-1);
                 }
             })
             .catch((e) => {
@@ -25,15 +25,13 @@ function Detail() {
     const onArchiveHandler = (id, archived) => {
         archived ? unarchiveNote(id).then((res) => {
             if (!res.error) {
-                setNotes(res.data);
-                navigate('/');
+                navigate(-1);
             } else {
                 setNotes(null);
             }
         }) : archiveNote(id).then((res) => {
             if (!res.error) {
-                setNotes(res.data);
-                navigate('/notes/archived');
+                navigate(-1);
             } else {
                 setNotes(null);
             }

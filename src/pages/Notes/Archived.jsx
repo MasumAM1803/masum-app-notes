@@ -20,6 +20,7 @@ function Archived() {
         deleteNote(id)
             .then((res) => {
                 if (!res.error) {
+                    setNotes(prevNotes => prevNotes.filter(note => note.id !== id))
                 }
             })
             .catch((e) => {
@@ -30,8 +31,7 @@ function Archived() {
     const onArchiveHandler = (id) => {
         unarchiveNote(id).then((res) => {
             if (!res.error) {
-                setNotes(res.data);
-                navigate('/');
+                setNotes(prevNotes => prevNotes.filter(note => note.id !== id))
             } else {
                 setNotes(null);
             }
