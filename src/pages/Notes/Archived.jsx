@@ -25,7 +25,7 @@ function Archived() {
             })
     }
 
-    const onArchiveHandler = (id, archived) => {
+    const onArchiveHandler = (id) => {
         unarchiveNote(id).then((res) => {
             if (!res.error) {
                 setNotes(res.data);

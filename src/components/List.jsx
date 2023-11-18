@@ -1,8 +1,11 @@
 import React from 'react';
 import NoteItem from './NoteItem';
 import PropTypes from 'prop-types';
+import LocaleContext from '../context/LocaleContext';
 
 function NoteList({ path, headingText, notes, onDelete, onArchive }) {
+ const { locale } = React.useContext(LocaleContext);
+
  return (
   <>
    <div className='note-app__header'>
@@ -11,7 +14,7 @@ function NoteList({ path, headingText, notes, onDelete, onArchive }) {
    <div className="notes-list">
      {
         notes.length === 0 ? (
-          <p className='notes-list__empty-message'>Tidak ada data</p>
+          <p className='notes-list__empty-message'>{locale === 'id' ? 'Tidak ada data' : 'Data Not Found'}</p>
         ) : (
           notes.map((note) => (
           <NoteItem 

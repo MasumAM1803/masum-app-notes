@@ -1,6 +1,7 @@
 import React from 'react';
 import List from '../components/List';
 import SearchBar from '../components/SearchBar';
+import LocaleContext from '../context/LocaleContext';
 import { archiveNote, deleteNote, getActiveNotes } from '../utils/network-data';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FiPlusCircle } from 'react-icons/fi';
@@ -11,6 +12,7 @@ function Home() {
     const [keyword, setKeyword] = React.useState(() => {
         return searchParams.get('keyword') || ''
     });
+    const { locale } = React.useContext(LocaleContext);
 
     const navigate = useNavigate();
 
@@ -25,7 +27,7 @@ function Home() {
             })
     }
 
-    const onArchiveHandler = (id, archived) => {
+    const onArchiveHandler = (id) => {
         archiveNote(id).then((res) => {
             if (!res.error) {
                 setNotes(res.data);
@@ -64,7 +66,7 @@ function Home() {
                 ) : (
                     <>
                         <SearchBar keyword={keyword} keywordChange={onKeywordChangeHandler} />
-                        <h1>Active Notes</h1>
+                        <h1>{locale === 'id' ? 'Catatan Aktif' : 'Active Notes'}</h1>
                         <List path='home' notes={filteredNotes} onDelete={onDeleteHandler} onArchive={onArchiveHandler} />
                     </>
                 )
