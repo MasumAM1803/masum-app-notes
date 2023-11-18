@@ -22,7 +22,7 @@ function DetailItem({id, title, createdAt, body, archived, onDelete, onArchive, 
                         path === 'detail' && <p className={archived ? 'detail-note-label archive-note-label' : 'detail-note-label active-note-label'}>{archived ? 'Archive' : 'Active'}</p>
                     }
                     <h3 className="note-item__title">{title}</h3>
-                    <p className="note-item__date">{new Date(createdAt).toLocaleDateString("id-ID", options)}</p>
+                    <p className="note-item__date">{createdAt ? new Date(createdAt).toLocaleDateString("id-ID", options) : ''}</p>
                     <p className="note-item__body">{body}</p>
                 </div>
             </div>

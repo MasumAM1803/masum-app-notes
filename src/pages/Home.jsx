@@ -43,30 +43,32 @@ function Home() {
         setSearchParams({ keyword })
     }
 
-    const filteredNotes = notes.filter((note) => {
-        return note.title.toLowerCase().includes(keyword.toLowerCase());
-    })
-
     React.useEffect(() => {
-        getActiveNotes()
-            .then((res) => {
-                if (!res.error) {
-                    setNotes(res.data)
-                }
-            })
-            .catch((e) => {
-                console.log(e);
-            })
-    })
+        async function fetchNotesData() {
+            const res = await getActiveNotes();
+            setNotes(res.data);
+        }
+
+        fetchNotesData();
+
+        return () => {
+            setNotes(null);
+          };
+    }, [])
+
+    const filteredNotes = notes ? notes.filter((note) => {
+        return note.title.toLowerCase().includes(keyword.toLowerCase());
+    }) : null;
+
     return (
         <>
             {
-                notes === null ? (
+                filteredNotes === null ? (
                     <p className="notes-list__empty-message">{locale === 'id' ? 'Catatan Tidak Ditemukan' : 'Notes Not Found'}</p>
                 ) : (
                     <>
+                        <h1 className='note__title'>{locale === 'id' ? 'Catatan Aktif' : 'Active Notes'}</h1>
                         <SearchBar keyword={keyword} keywordChange={onKeywordChangeHandler} />
-                        <h1>{locale === 'id' ? 'Catatan Aktif' : 'Active Notes'}</h1>
                         <List notes={filteredNotes} onDelete={onDeleteHandler} onArchive={onArchiveHandler} />
                     </>
                 )

@@ -41,17 +41,16 @@ function Detail() {
     }
 
     React.useEffect(() => {
-        getNote(id)
-            .then((res) => {
-                if (!res.error) {
-                    setNotes(res.data);
-                } else {
-                    setNotes(null);
-                }
-            })
-            .catch((e) => {
-                console.log(e);
-            })
+        async function fetchNotesData() {
+            const res = await getNote(id);
+            setNotes(res.data);
+        }
+
+        fetchNotesData();
+
+        return () => {
+            setNotes(null);
+        }
     }, [id])
     return (
         <>
