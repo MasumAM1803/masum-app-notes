@@ -57,7 +57,7 @@ function Detail() {
                     <p className="notes-list__empty-message">{locale === 'id' ? 'Catatan Tidak Ditemukan' : 'Notes Not Found'}</p>
                 ) : (
                     <>
-                        <DetailItem path='detail' {...notes} onDelete={onDeleteHandler} onArchive={onArchiveHandler}/>
+                        <DetailItem {...notes} onDelete={onDeleteHandler} onArchive={onArchiveHandler}/>
                     </>
                 )
             }
