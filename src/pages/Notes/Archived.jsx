@@ -49,7 +49,7 @@ function Archived() {
                 ) : (
                     <>
                         {/* <SearchBar keyword={this.state.keyword} keywordChange={this.onKeywordChangeHandler} /> */}
-                        <h1>All Notes</h1>
+                        <h1>Archived Notes</h1>
                         <List path='archived' notes={notes} onDelete={onDeleteHandler} onArchive={onArchiveHandler} />
                     </>
                 )

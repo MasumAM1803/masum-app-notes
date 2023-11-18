@@ -49,7 +49,7 @@ function Home() {
                 ) : (
                     <>
                         {/* <SearchBar keyword={this.state.keyword} keywordChange={this.onKeywordChangeHandler} /> */}
-                        <h1>All Notes</h1>
+                        <h1>Active Notes</h1>
                         <List path='home' notes={notes} onDelete={onDeleteHandler} onArchive={onArchiveHandler} />
                     </>
                 )
